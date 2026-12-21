@@ -4,3 +4,9 @@
   entry: no-untagged-comments
   language: python
   types: [python]
+- id: require-frozen-revs
+  name: Require frozen pre-commit revs
+  description: Every hook repo in .pre-commit-config.yaml must be pinned to a full commit SHA (pre-commit autoupdate --freeze).
+  entry: require-frozen-revs
+  language: python
+  files: (^|/)\.pre-commit-config\.ya?ml$

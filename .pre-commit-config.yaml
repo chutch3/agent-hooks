@@ -1,7 +1,7 @@
 # This repo checks itself with its own presets and hook.
 repos:
     - repo: https://github.com/pre-commit/pre-commit-hooks
-      rev: v6.0.0
+      rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
       hooks:
           - id: trailing-whitespace
           - id: end-of-file-fixer
@@ -14,20 +14,25 @@ repos:
             args: [--fix=lf]
 
     - repo: https://github.com/gitleaks/gitleaks
-      rev: v8.30.1
+      rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
       hooks:
           - id: gitleaks
             args: [--config=presets/gitleaks.toml]
 
+    - repo: https://github.com/zizmorcore/zizmor-pre-commit
+      rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+      hooks:
+          - id: zizmor
+
     - repo: https://github.com/astral-sh/ruff-pre-commit
-      rev: v0.17.8
+      rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # frozen: v0.17.8
       hooks:
           - id: ruff-check
             args: [--fix]
           - id: ruff-format
 
     - repo: https://github.com/astral-sh/uv-pre-commit
-      rev: 0.13.13
+      rev: a4082238db3c89d91d857df2399780762c2cdf73  # frozen: 0.13.13
       hooks:
           - id: uv-lock
 
@@ -38,6 +43,17 @@ repos:
             entry: uv run --frozen no-untagged-comments
             language: system
             types: [python]
+          - id: require-frozen-revs
+            name: Require frozen pre-commit revs (this repo's own hook)
+            entry: uv run --frozen require-frozen-revs
+            language: system
+            files: (^|/)\.pre-commit-config\.ya?ml$
+          - id: uv-audit
+            name: Audit dependencies for known vulnerabilities (uv audit)
+            entry: uv audit --frozen --preview-features audit-command
+            language: system
+            files: ^(uv\.lock|pyproject\.toml)$
+            pass_filenames: false
           - id: ty
             name: Type-check (ty)
             entry: uv run --frozen ty check

@@ -1,12 +1,13 @@
 [project]
 name = "agent-hooks"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pre-commit hooks and presets for keeping agent-written code honest"
 requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
 no-untagged-comments = "agent_hooks.comments:main"
+require-frozen-revs = "agent_hooks.frozen_revs:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
@@ -14,10 +15,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.7.0",
-    "pytest>=9.2.0",
-    "ruff>=0.17.8",
-    "ty>=1.5.0",
+    "pre-commit>=4.7",
+    "pytest>=9.2",
+    "ruff>=0.17",
+    "ty>=1",
 ]
 
 [tool.ruff]
@@ -29,3 +30,6 @@ line-length = 110
 
 [tool.ty.environment]
 python-version = "3.12"
+
+[tool.uv]
+exclude-newer = "7 days"

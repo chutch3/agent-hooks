@@ -11,12 +11,14 @@ else catches: narrating code with comments.
 | id | language | what it does |
 |---|---|---|
 | `no-untagged-comments` | Python | Fails any comment that doesn't start with an intent tag: `important:`, `note:`, `hack:`, `warning:`, `todo:`, `fixme:` (an owner/issue is allowed: `TODO(alice):`). Tool pragmas (`noqa`, `type:`, `ty:`, `fmt:`, ...) and shebang/encoding lines pass. Change the tags with `args: [--tags=important,note]`. |
+| `require-frozen-revs` | any | Fails any `rev:` in `.pre-commit-config.yaml` that isn't a full commit SHA. Tags can be moved to point at different code; SHAs can't. Fix with `pre-commit autoupdate --freeze`. |
 
 ```yaml
 - repo: https://github.com/chutch3/agent-hooks
-  rev: v0.1.0
+  rev: <commit sha>  # frozen: v0.2.0
   hooks:
       - id: no-untagged-comments
+      - id: require-frozen-revs
 ```
 
 ## Presets
@@ -43,6 +45,24 @@ that catches pasted chat text such as "Here's the updated code" in any text file
 | secrets, private IPs, home paths | gitleaks + `gitleaks.toml` |
 | chat text pasted into files | `no-chat-artifacts` (pygrep) |
 | narration comments | **`no-untagged-comments`** (this repo) |
+| pre-commit hooks pinned to movable tags | **`require-frozen-revs`** (this repo) |
+| GitHub Actions pinned to movable tags, broad token permissions | zizmor (`unpinned-uses`, `excessive-permissions`); pinact rewrites tags to SHAs |
+| Python dependencies swapped or tampered with | `uv.lock` (exact versions + sha256 per file) with `uv sync --locked` |
+| freshly published malicious releases | uv `exclude-newer` cooldown (below) |
+| dependencies with known vulnerabilities | `uv audit` (`uv-audit` hook in the preset) |
+
+### Dependency cooldown (uv)
+
+Most malicious package releases are caught and pulled within days. Have uv only resolve
+releases that are at least a week old:
+
+```toml
+[tool.uv]
+exclude-newer = "7 days"
+```
+
+The lockfile records the rolling window, not a date, so it doesn't go stale. Keep version
+floors loose (`ruff>=0.17`, not `>=0.17.8`) so there is always something old enough.
 
 Personal details (your email, your name) differ per person, so add them as your own
 gitleaks rules locally rather than in a shared preset.
