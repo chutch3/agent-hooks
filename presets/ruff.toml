@@ -1,0 +1,30 @@
+# agent-strict ruff preset.
+# Use it from a project's pyproject.toml:   [tool.ruff]  extend = "<path>/ruff.toml"
+# or copy the [lint] table. Rules chosen for habits agents fall into that the defaults miss.
+
+[lint]
+extend-select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes: unused imports/variables, undefined names
+    "I",        # import order
+    "UP",       # outdated syntax
+    "B",        # bugbear: likely bugs (mutable defaults, loop closures, ...)
+    "SIM",      # needless complexity
+    "ASYNC",    # blocking calls inside async code
+    "ERA",      # commented-out code left behind
+    "S110",     # try/except/pass that hides errors
+    "S112",     # try/except/continue that hides errors
+    "BLE",      # catching bare Exception/BaseException
+    "E722",     # bare except:
+    "T20",      # leftover print()/pprint() debugging
+    "PGH",      # blanket `# noqa` / `# type: ignore` without a code
+    "TD",       # TODOs need an owner or issue: TODO(alice): / TODO(#12):
+    "RET",      # muddled return paths
+    "PIE",      # unnecessary pass/..., duplicate class fields, needless lambdas
+]
+ignore = [
+    "TD003",    # an owner is enough; don't demand an issue link on every TODO
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S", "T20"]

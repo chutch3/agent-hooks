@@ -1,0 +1,6 @@
+- id: no-untagged-comments
+  name: No untagged comments
+  description: Python comments must start with an intent tag (important:, note:, hack:, warning:, todo:, fixme:) or be a tool pragma.
+  entry: no-untagged-comments
+  language: python
+  types: [python]
