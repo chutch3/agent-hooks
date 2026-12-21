@@ -61,6 +61,19 @@ uv run pytest
 uv run pre-commit install
 ```
 
+### Releasing
+
+```sh
+uv version --bump patch   # or minor / major
+git commit -am "chore: release v$(uv version --short)"
+git tag "v$(uv version --short)"
+git push && git push --tags
+```
+
+CI runs every pre-commit hook on pushes and pull requests. Pushing a `v*` tag runs them
+again, checks the tag matches the project version, and publishes a GitHub release with
+generated notes.
+
 ## License
 
 MIT
